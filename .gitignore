@@ -1,0 +1,14 @@
+.next/
+node_modules/
+.pnpm-store/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.pyc
+*.sqlite3
+*.db
+.env
+.env.local
+dist/
+build/
