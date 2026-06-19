@@ -70,6 +70,15 @@ npm run dev
 
 Open `http://localhost:3000`. The frontend expects the API at `http://localhost:8000`.
 
+Optional local environment files can be created from the examples:
+
+```bash
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env.local
+```
+
+Do not put real credentials in committed files. `NEXT_PUBLIC_*` values are visible in browser bundles and should not contain secrets.
+
 ## Docker
 
 ```bash
