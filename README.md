@@ -1,48 +1,58 @@
 # BreadCup
 
-BreadCup is a full-stack World Cup prediction market intelligence dashboard. It compares Kalshi-style binary market prices against an independent Elo + Monte Carlo simulation model to surface model-market disagreements. The MVP uses mock market data and a simplified 16-team knockout tournament model, making it safe, local-first, and portfolio-ready.
+BreadCup is a small full-stack dashboard for comparing World Cup prediction-market prices with an independent tournament model.
 
-BreadCup does not execute trades, use real money, or provide financial advice.
+The app uses sample Kalshi-like binary market data, converts prices into implied probabilities, runs an Elo-based Monte Carlo simulation, and surfaces the largest gaps between the market price and the model estimate.
 
-## Why this project is interesting
+This project is for analytics and software demonstration only. It does not connect to a brokerage, execute trades, use real money, or provide financial advice.
 
-BreadCup combines product engineering, data modeling, API design, and explanatory AI-style analysis in one focused system. It demonstrates how a market data workflow can be made explainable: prices become implied probabilities, simulation outputs become model probabilities, and edge calculations are paired with spread and liquidity caveats.
+## Features
+
+- FastAPI backend with typed response models
+- Deterministic Elo + Monte Carlo tournament simulation
+- Sample market data provider with a clear path for a real API integration
+- Edge and confidence scoring based on probability gap, spread, and liquidity
+- Next.js dashboard with sortable market comparisons
+- Market detail pages with model summary and explanation text
+- Methodology page documenting assumptions and limitations
+- Backend unit tests for Elo, simulation, and edge calculations
 
 ## Architecture
 
 ```text
-Mock Kalshi-Style Markets
+Sample market data
         v
-FastAPI Market Service
+FastAPI service layer
         v
-Elo + Monte Carlo Simulator
+Elo + Monte Carlo model
         v
-Edge Detection Engine
+Edge calculation
         v
-Explanation Service
+Explanation generator
         v
-Next.js BreadCup Dashboard
+Next.js dashboard
 ```
 
-## Project structure
+## Repository layout
 
 ```text
 backend/
   app/
-    api/
-    kalshi/
-    simulation/
-    services/
+    api/          FastAPI route modules
+    kalshi/       Sample market data client
+    simulation/   Elo ratings and tournament simulation
+    services/     Market comparison and explanation logic
   tests/
+
 frontend/
-  app/
-  components/
-  lib/
+  app/            Next.js App Router pages
+  components/     Dashboard and market-detail components
+  lib/            API client, types, and formatting helpers
 ```
 
-## Setup
+## Running locally
 
-Run the backend:
+Start the backend:
 
 ```bash
 cd backend
@@ -50,7 +60,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Run the frontend in another terminal:
+Start the frontend in a second terminal:
 
 ```bash
 cd frontend
@@ -58,9 +68,9 @@ npm install
 npm run dev
 ```
 
-The frontend calls the backend at `http://localhost:8000`.
+Open `http://localhost:3000`. The frontend expects the API at `http://localhost:8000`.
 
-## Docker Compose
+## Docker
 
 ```bash
 docker compose up --build
@@ -68,63 +78,71 @@ docker compose up --build
 
 Then open `http://localhost:3000`.
 
-## API endpoints
+## API
 
-- `GET /health` returns API health.
-- `GET /api/markets` returns sorted market comparisons.
-- `GET /api/markets/{ticker}` returns a detailed market explanation and simulation summary.
-- `POST /api/simulate` runs the tournament simulator for a requested number of simulations.
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/health` | API health check |
+| `GET` | `/api/markets` | Market list with model comparison, sorted by absolute edge |
+| `GET` | `/api/markets/{ticker}` | Market detail, explanation, and simulation summary |
+| `POST` | `/api/simulate` | Run the tournament simulation for a requested number of trials |
 
-## Model methodology
+## Model
 
-Kalshi-style binary prices are quoted in cents, so BreadCup maps `last_price` to a market-implied probability with `last_price / 100`.
-
-The Elo model uses:
+Market prices are stored in cents. BreadCup converts a latest price into an implied probability with:
 
 ```text
-1 / (1 + 10 ** ((team_b_elo - team_a_elo) / 400))
+market_price = last_price / 100
 ```
 
-The Monte Carlo model simulates a deterministic 16-team knockout bracket with a fixed random seed by default. Since every team starts in the Round of 16, `round_of_16_probability` is `1.0` for all teams. Quarterfinal, semifinal, final, and win probabilities are estimated from simulated advancement counts.
+Match outcomes use the standard Elo win-probability formula:
+
+```text
+1 / (1 + 10 ** ((opponent_elo - team_elo) / 400))
+```
+
+The current simulator uses a fixed 16-team knockout bracket. Each simulation records whether a team reaches the quarterfinal, semifinal, final, and wins the tournament. The model probability shown in the dashboard is the simulated title probability.
 
 Edge is calculated as:
 
 ```text
-model_probability - market_price
+edge = model_probability - market_price
 ```
 
-Confidence labels account for edge size, bid-ask spread, and liquidity.
+Confidence labels are simple heuristics based on edge size, bid-ask spread, and displayed liquidity.
 
-## Limitations
+## Assumptions and limitations
 
-- Uses mock Kalshi-style market data by default.
-- Uses a simplified 16-team knockout simulation.
-- Does not model the full 48-team group stage and knockout bracket.
-- Does not account for injuries, lineups, tactical matchups, weather, travel, rest days, or full tournament logistics.
-- Does not make trading recommendations or execute trades.
-- Does not provide financial advice.
+- Market data is sampled locally by default; no live market API is called.
+- The tournament model is a simplified 16-team knockout bracket, not the full 48-team World Cup format.
+- Ratings are static and do not update from recent results.
+- The model does not account for injuries, lineups, tactics, weather, travel, rest, or group-stage dynamics.
+- Confidence labels are heuristics, not calibrated trading signals.
+- Outputs are analytics only and are not financial advice.
 
-## Future improvements
+## Development
 
-- Real Kalshi API integration
-- Full 48-team World Cup simulation
-- Live price history tracking
-- TimescaleDB for market time series
-- News and injury sentiment pipeline
-- LLM-powered analyst reports
-- Backtesting engine
-- Paper-trading sandbox
-- Liquidity-aware position sizing
-- Model calibration dashboard
-- Market microstructure analysis
-- Historical World Cup model validation
-
-## Recruiter-facing summary
-
-Built BreadCup, a full-stack prediction-market intelligence platform that ingests Kalshi-style World Cup market data, runs an Elo-based Monte Carlo tournament simulator, detects model-market probability gaps, and generates analyst-style explanations with liquidity and spread caveats.
-
-## Suggested first commit
+Backend checks:
 
 ```bash
-git commit -m "feat: build BreadCup MVP with Kalshi-style market edge dashboard"
+cd backend
+pytest
+ruff check .
 ```
+
+Frontend checks:
+
+```bash
+cd frontend
+npm run build
+npm audit --omit=dev
+```
+
+## Next steps
+
+- Replace the sample client with authenticated market-data ingestion.
+- Model the full 48-team World Cup structure.
+- Persist market snapshots for historical charts.
+- Add model calibration and backtesting views.
+- Incorporate injuries, news, and roster updates as model inputs.
+- Add CI for backend tests and frontend builds.

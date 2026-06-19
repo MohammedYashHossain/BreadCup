@@ -127,5 +127,5 @@ MOCK_MARKETS = [
 class KalshiClient:
     def fetch_world_cup_markets(self) -> list[KalshiMarket]:
         # Real Kalshi integration would authenticate and fetch active event markets here.
-        # The MVP intentionally returns mock data so the app is local-first and safe.
+        # The local sample keeps development and demos independent of external credentials.
         return [KalshiMarket(**market) for market in MOCK_MARKETS]

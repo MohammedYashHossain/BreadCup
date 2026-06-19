@@ -37,7 +37,7 @@ export default async function HomePage() {
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <StatCard label="Markets" value={String(markets.length)} detail="Mock Kalshi-style contracts" />
+          <StatCard label="Markets" value={String(markets.length)} detail="Sample binary contracts" />
           <StatCard label="Avg abs edge" value={formatPercent(averageAbsEdge)} detail="Mean model-market gap" />
           <StatCard label="Strongest edge" value={formatEdge(strongest.edge)} detail={strongest.team} />
           <StatCard label="Strong signals" value={String(strongSignals)} detail="Liquidity and spread adjusted" />

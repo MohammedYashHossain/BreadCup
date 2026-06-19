@@ -4,7 +4,7 @@ export default function MethodologyPage() {
       <h1 className="text-4xl font-semibold tracking-tight text-white">Methodology</h1>
       <p className="mt-4 text-lg leading-8 text-slate-300">
         BreadCup compares binary market prices with an independent Elo + Monte Carlo model. The output is an
-        analytics signal for model-market disagreement, not a trading recommendation.
+        analytics view of model-market disagreement, not a trading recommendation.
       </p>
 
       <div className="mt-10 space-y-6">
@@ -45,10 +45,9 @@ export default function MethodologyPage() {
         </Section>
 
         <Section title="Future improvements">
-          Real Kalshi API integration, full 48-team World Cup simulation, live price history tracking, TimescaleDB for
-          market time series, news and injury sentiment pipeline, LLM-powered analyst reports, backtesting engine,
-          paper-trading sandbox, liquidity-aware position sizing, model calibration dashboard, market microstructure
-          analysis, and historical World Cup model validation.
+          The next version should replace sample data with authenticated market-data ingestion, model the full 48-team
+          World Cup format, persist price snapshots, and add calibration views that compare model forecasts with
+          historical outcomes.
         </Section>
       </div>
     </main>
