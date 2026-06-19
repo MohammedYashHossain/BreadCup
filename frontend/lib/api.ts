@@ -1,4 +1,4 @@
-import type { MarketComparison, MarketDetail, SimulationResponse } from "./types";
+import type { MarketComparison, MarketDetail, MarketSnapshot, SimulationResponse } from "./types";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
@@ -25,6 +25,10 @@ export function getMarkets(): Promise<MarketComparison[]> {
 
 export function getMarket(ticker: string): Promise<MarketDetail> {
   return request<MarketDetail>(`/api/markets/${ticker}`);
+}
+
+export function getMarketSnapshots(ticker: string): Promise<MarketSnapshot[]> {
+  return request<MarketSnapshot[]>(`/api/markets/${ticker}/snapshots`);
 }
 
 export function runSimulation(simulations: number): Promise<SimulationResponse> {

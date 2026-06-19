@@ -35,11 +35,21 @@ class SimulationResult(BaseModel):
     semifinal_probability: float
     quarterfinal_probability: float
     round_of_16_probability: float
+    round_of_32_probability: float
+    group_probability: float
 
 
 class SimulationResponse(BaseModel):
     simulations: int
     results: list[SimulationResult]
+
+
+class MarketSnapshot(BaseModel):
+    ticker: str
+    market_price: float
+    model_probability: float
+    edge: float
+    created_at: str
 
 
 class SimulationRequest(BaseModel):

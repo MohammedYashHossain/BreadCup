@@ -7,6 +7,8 @@ type SimulationSummaryProps = {
 
 export function SimulationSummary({ result }: SimulationSummaryProps) {
   const rows = [
+    ["Group", result.group_probability],
+    ["Round of 32", result.round_of_32_probability],
     ["Round of 16", result.round_of_16_probability],
     ["Quarterfinal", result.quarterfinal_probability],
     ["Semifinal", result.semifinal_probability],

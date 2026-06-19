@@ -20,10 +20,9 @@ export default function MethodologyPage() {
         </Section>
 
         <Section title="Monte Carlo simulation">
-          The MVP uses a simplified 16-team tournament simulation as a proxy for futures pricing. A production
-          version would model the full 48-team group stage and knockout bracket. BreadCup runs thousands of
-          simulated brackets, records how often each team reaches each round, and uses title frequency as the model
-          probability.
+          BreadCup models the 48-team format with 12 groups of four, simulated group-stage results, 32 knockout
+          qualifiers, and a single-elimination bracket. It runs thousands of simulated tournaments, records how often
+          each team reaches each round, and uses title frequency as the model probability.
         </Section>
 
         <Section title="Edge detection">
@@ -38,15 +37,15 @@ export default function MethodologyPage() {
         </Section>
 
         <Section title="Limitations">
-          The MVP uses mock Kalshi-style market data by default. It uses a simplified 16-team knockout simulation. It
-          does not account for injuries, lineups, tactical matchups, weather, travel, rest days, or full 48-team
-          group-stage dynamics. BreadCup does not make trading recommendations, execute trades, use real money, or
-          provide financial advice.
+          Live market data depends on Kalshi API availability, rate limits, and whether the public search endpoint
+          returns enough outright contracts. The model approximates group-stage tiebreakers and knockout seeding. It
+          does not account for injuries, lineups, tactical matchups, weather, travel, or rest days. BreadCup does not
+          make trading recommendations, execute trades, use real money, or provide financial advice.
         </Section>
 
         <Section title="Future improvements">
-          The next version should replace sample data with authenticated market-data ingestion, model the full 48-team
-          World Cup format, persist price snapshots, and add calibration views that compare model forecasts with
+          The next version should add authenticated Kalshi event configuration, improve group-stage tiebreakers and
+          knockout seeding, persist richer price snapshots, and add calibration views that compare model forecasts with
           historical outcomes.
         </Section>
       </div>

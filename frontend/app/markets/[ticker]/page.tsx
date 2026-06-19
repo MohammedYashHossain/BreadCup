@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 
 import { MarketDetailCard } from "@/components/MarketDetailCard";
 import { SimulationSummary } from "@/components/SimulationSummary";
-import { getMarket } from "@/lib/api";
+import { SnapshotHistory } from "@/components/SnapshotHistory";
+import { getMarket, getMarketSnapshots } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,7 @@ export default async function MarketPage({ params }: MarketPageProps) {
   } catch {
     notFound();
   }
+  const snapshots = await getMarketSnapshots(ticker);
 
   return (
     <main className="mx-auto max-w-7xl px-6 py-10">
@@ -32,6 +34,9 @@ export default async function MarketPage({ params }: MarketPageProps) {
       </div>
       <div className="mt-6">
         <SimulationSummary result={market.simulation_summary} />
+      </div>
+      <div className="mt-6">
+        <SnapshotHistory snapshots={snapshots} />
       </div>
     </main>
   );

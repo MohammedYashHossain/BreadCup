@@ -1,3 +1,6 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -7,7 +10,14 @@ from app.api.simulation import router as simulation_router
 from app.config import settings
 from app.database import init_db
 
-app = FastAPI(title=settings.app_name)
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    init_db()
+    yield
+
+
+app = FastAPI(title=settings.app_name, lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -20,8 +30,3 @@ app.add_middleware(
 app.include_router(health_router)
 app.include_router(markets_router)
 app.include_router(simulation_router)
-
-
-@app.on_event("startup")
-def on_startup() -> None:
-    init_db()
